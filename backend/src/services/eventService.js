@@ -40,8 +40,15 @@ function parseWholeNumber(value, label, min = 0) {
   return num;
 }
 
-function parseDate(value, label) {
-  const date = value instanceof Date ? value : new Date(value);
+const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseDate(value, label, { endOfDay = false } = {}) {
+  let normalized = value;
+  // A date-only bound (e.g. from an <input type="date">) covers the whole day.
+  if (typeof value === 'string' && DATE_ONLY_PATTERN.test(value.trim())) {
+    normalized = `${value.trim()}T${endOfDay ? '23:59:59.999' : '00:00:00.000'}`;
+  }
+  const date = normalized instanceof Date ? normalized : new Date(normalized);
   if (value === null || value === undefined || value === '' || Number.isNaN(date.getTime())) {
     throw new ApiError(400, `A valid ${label} is required`);
   }
@@ -153,7 +160,7 @@ async function searchEvents(filters = {}) {
     if (includePast || from > now) dateRange.$gte = from;
   }
   if (filters.dateTo !== undefined && filters.dateTo !== '') {
-    dateRange.$lte = parseDate(filters.dateTo, 'end date');
+    dateRange.$lte = parseDate(filters.dateTo, 'end date', { endOfDay: true });
   }
   if (dateRange.$gte && dateRange.$lte && dateRange.$gte > dateRange.$lte) {
     throw new ApiError(400, 'Start date must be before or equal to the end date');
