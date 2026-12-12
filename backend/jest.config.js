@@ -10,7 +10,7 @@ module.exports = {
     '!src/config/**',
   ],
   coverageDirectory: 'coverage',
-  coverageReporters: ['text', 'text-summary', 'lcov'],
+  coverageReporters: ['text', 'text-summary', 'lcov', 'json-summary'],
   clearMocks: true,
   verbose: true,
 };

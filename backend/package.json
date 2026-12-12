@@ -11,7 +11,7 @@
     "seed:demo": "node src/seed/seedDemo.js",
     "test": "jest --runInBand --coverage",
     "test:watch": "jest --runInBand --watch",
-    "test:ci": "jest --runInBand --coverage --ci --reporters=default --reporters=jest-junit"
+    "test:ci": "jest --runInBand --coverage --ci --reporters=default --reporters=jest-junit && node scripts/generate-test-report.js"
   },
   "keywords": [
     "event",

@@ -24,7 +24,6 @@ Thumbs.db
 
 # Test artifacts
 *.lcov
-junit.xml
 
 # Misc
 *.bundle
