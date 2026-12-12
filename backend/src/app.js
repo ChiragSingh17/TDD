@@ -3,6 +3,8 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 
+const env = require('./config/env');
+const routes = require('./routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -17,13 +19,9 @@ app.use(helmet());
 app.use(
   cors({
     origin: (origin, callback) => {
-      const allowed = (process.env.CLIENT_ORIGINS || 'http://localhost:5173')
-        .split(',')
-        .map((o) => o.trim())
-        .filter(Boolean);
       // Allow non-browser requests (no origin) and whitelisted origins
-      if (!origin || allowed.includes(origin)) return callback(null, true);
-      return callback(null, true); // kept permissive for demo deployments
+      if (!origin || env.clientOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error(`Origin not allowed by CORS: ${origin}`));
     },
     credentials: true,
   })
@@ -38,6 +36,8 @@ if (process.env.NODE_ENV !== 'test') {
 app.get('/api/health', (req, res) => {
   res.json({ success: true, data: { status: 'ok', uptime: process.uptime() } });
 });
+
+app.use('/api', routes);
 
 app.use(notFound);
 app.use(errorHandler);
