@@ -13,8 +13,8 @@ single-page application served by Vite.
 | **Backend** | Node.js 18+, Express 4, MongoDB + Mongoose, JWT, bcrypt |
 | **Frontend** | React 18, React Router 6, Tailwind CSS 3, Vite 6, lucide-react |
 | **Testing** | Jest + Supertest integration tests against a real MongoDB database |
-| **Coverage** | 89.4% statements · 91.2% lines · 91.4% functions · 81.0% branches |
-| **Tests** | **94 passing** across 3 suites (auth, events, bookings) |
+| **Coverage** | 90.0% statements · 91.7% lines · 93.2% functions · 81.9% branches |
+| **Tests** | **97 passing** across 4 suites (auth, events, bookings, CORS) |
 
 ---
 
@@ -69,6 +69,8 @@ More screenshots (registration) live in [`docs/screenshots`](docs/screenshots).
   `{ "success": false, "message": "...", "details"?: ... }` on error.
 - Public reads (`GET /api/events`, `/api/events/search`, `/api/events/:id`);
   all writes require a bearer token, and event management requires the `admin` role.
+- In development, API CORS accepts any `localhost`/`127.0.0.1` port, so Vite can
+  fall back from `5173` to `5174+` without breaking requests.
 - Auth failures are `401`, authorisation failures `403`, validation `400`,
   missing resources `404`, conflicts (duplicate code, already cancelled) `409`.
 - Bookings are written with an **atomic conditional seat decrement** (`findOneAndUpdate`
@@ -178,6 +180,25 @@ Production build:
 ```bash
 npm run build             # emits frontend/dist
 npm run preview
+```
+
+### Troubleshooting: `EADDRINUSE: address already in use :::5000`
+
+The API checks the port at startup and prints a clear message instead of crashing
+with an unhandled error. If port 5000 is taken, either stop the other process or
+change `PORT` in `backend/.env`.
+
+```powershell
+# Windows (PowerShell): show, then stop whatever owns port 5000
+Get-NetTCPConnection -LocalPort 5000 -State Listen |
+  ForEach-Object { Get-Process -Id $_.OwningProcess }
+Get-NetTCPConnection -LocalPort 5000 -State Listen |
+  ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+```bash
+# macOS / Linux
+lsof -ti :5000 | xargs kill
 ```
 
 ---
@@ -358,7 +379,8 @@ The integration suites use a dedicated database
 | `tests/integration/auth.test.js` | 16 | Registration, login, profile, role restrictions |
 | `tests/integration/events.test.js` | 51 | CRUD, validation, search filters, permissions, seat top-ups |
 | `tests/integration/bookings.test.js` | 27 | Booking rules, totals, concurrency, cancellation, cascade delete |
-| **Total** | **94** | **All passing** |
+| `tests/integration/cors.test.js` | 3 | Localhost dev origins and rejection of unknown origins |
+| **Total** | **97** | **All passing** |
 
 The generated report with per-file coverage lives at
 [`docs/test-report.md`](docs/test-report.md) (raw JUnit results in `docs/junit.xml`).

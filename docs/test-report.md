@@ -1,6 +1,6 @@
 # Test Report — Event Ticket Booking System
 
-Generated: 2026-12-12T16:41:12.640Z
+Generated: 2026-12-12T17:17:29.709Z
 
 This report is produced automatically by `npm run test:ci` in the `backend` folder.
 It aggregates the Jest results (`docs/junit.xml`) and the V8 coverage summary.
@@ -9,23 +9,23 @@ It aggregates the Jest results (`docs/junit.xml`) and the V8 coverage summary.
 
 | Metric | Result |
 | --- | --- |
-| Test suites | 3 |
-| Tests | 94 |
+| Test suites | 4 |
+| Tests | 97 |
 | Failures | 0 |
 | Errors | 0 |
-| Runtime | 29.55s |
+| Runtime | 80.99s |
 
 ## Coverage
 
 | Scope | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- |
-| **All source files** | 89.41% | 81.00% | 91.37% | 91.16% |
+| **All source files** | 89.95% | 81.90% | 93.22% | 91.70% |
 
 ### Coverage by file
 
 | File | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- |
-| `src/app.js` | 87.50% | 50.00% | 50.00% | 86.95% |
+| `src/app.js` | 96.42% | 90.00% | 100.00% | 96.15% |
 | `src/controllers/authController.js` | 100.00% | 100.00% | 100.00% | 100.00% |
 | `src/controllers/bookingController.js` | 100.00% | 100.00% | 100.00% | 100.00% |
 | `src/controllers/eventController.js` | 100.00% | 100.00% | 100.00% | 100.00% |
@@ -50,9 +50,10 @@ It aggregates the Jest results (`docs/junit.xml`) and the V8 coverage summary.
 
 | Suite | Tests | Failures | Time |
 | --- | --- | --- | --- |
-| Events API | 51 | 0 | 15.48s |
-| Bookings API | 27 | 0 | 11.62s |
-| Auth API | 16 | 0 | 2.30s |
+| Events API | 51 | 0 | 43.94s |
+| Bookings API | 27 | 0 | 29.04s |
+| Auth API | 16 | 0 | 5.35s |
+| CORS policy | 3 | 0 | 2.10s |
 
 ## How to reproduce
 
