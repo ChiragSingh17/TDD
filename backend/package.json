@@ -1,0 +1,45 @@
+{
+  "name": "event-ticket-booking-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RESTful API for the Event Ticket Booking System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed:admin": "node src/seed/seedAdmin.js",
+    "seed:demo": "node src/seed/seedDemo.js",
+    "test": "jest --runInBand --coverage",
+    "test:watch": "jest --runInBand --watch",
+    "test:ci": "jest --runInBand --coverage --ci --reporters=default --reporters=jest-junit"
+  },
+  "keywords": [
+    "event",
+    "ticket",
+    "booking",
+    "express",
+    "mongodb",
+    "jwt"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.12.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  },
+  "jest-junit": {
+    "outputDirectory": "../docs",
+    "outputName": "junit.xml"
+  }
+}
