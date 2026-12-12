@@ -15,13 +15,24 @@ const errorHandler = require('./middleware/errorHandler');
  */
 const app = express();
 
+/**
+ * Any localhost/127.0.0.1 port is accepted while developing so tools like Vite
+ * can fall back to another port (5174, 5175, …) without breaking API calls.
+ */
+const isLocalhostOrigin = (origin) =>
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
 app.use(helmet());
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow non-browser requests (no origin) and whitelisted origins
+      // Allow non-browser requests (no origin), configured origins, and
+      // localhost during development.
       if (!origin || env.clientOrigins.includes(origin)) return callback(null, true);
-      return callback(new Error(`Origin not allowed by CORS: ${origin}`));
+      if (env.nodeEnv !== 'production' && isLocalhostOrigin(origin)) return callback(null, true);
+      // No CORS headers for unknown browser origins; the browser blocks the
+      // response while non-browser clients (no Origin header) keep working.
+      return callback(null, false);
     },
     credentials: true,
   })
