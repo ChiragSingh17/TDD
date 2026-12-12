@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="94" failures="0" errors="0" time="29.553">
+  <testsuite name="Events API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T16:40:42" time="15.483" tests="51">
+    <testcase classname="Events API POST /api/events lets an admin create an event" name="Events API POST /api/events lets an admin create an event" time="0.406">
+    </testcase>
+    <testcase classname="Events API POST /api/events normalises the event code to uppercase" name="Events API POST /api/events normalises the event code to uppercase" time="0.33">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects unauthenticated requests" name="Events API POST /api/events rejects unauthenticated requests" time="0.236">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects non-admin users" name="Events API POST /api/events rejects non-admin users" time="0.246">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects a duplicate event code regardless of case" name="Events API POST /api/events rejects a duplicate event code regardless of case" time="0.305">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid eventCode values" name="Events API POST /api/events rejects invalid eventCode values" time="0.263">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid name values" name="Events API POST /api/events rejects invalid name values" time="0.248">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid venue values" name="Events API POST /api/events rejects invalid venue values" time="0.256">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid category values" name="Events API POST /api/events rejects invalid category values" time="0.307">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid dateTime values" name="Events API POST /api/events rejects invalid dateTime values" time="0.249">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid ticketPrice values" name="Events API POST /api/events rejects invalid ticketPrice values" time="0.25">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid ticketPrice values" name="Events API POST /api/events rejects invalid ticketPrice values" time="0.303">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid seatsAvailable values" name="Events API POST /api/events rejects invalid seatsAvailable values" time="0.243">
+    </testcase>
+    <testcase classname="Events API POST /api/events rejects invalid seatsAvailable values" name="Events API POST /api/events rejects invalid seatsAvailable values" time="0.37">
+    </testcase>
+    <testcase classname="Events API GET /api/events returns only upcoming events ordered by date (public access)" name="Events API GET /api/events returns only upcoming events ordered by date (public access)" time="0.278">
+    </testcase>
+    <testcase classname="Events API GET /api/events/:id returns a single event" name="Events API GET /api/events/:id returns a single event" time="0.237">
+    </testcase>
+    <testcase classname="Events API GET /api/events/:id returns 404 for an unknown event" name="Events API GET /api/events/:id returns 404 for an unknown event" time="0.214">
+    </testcase>
+    <testcase classname="Events API GET /api/events/:id returns 400 for a malformed id" name="Events API GET /api/events/:id returns 400 for a malformed id" time="0.253">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search searches by partial, case-insensitive name" name="Events API GET /api/events/search searches by partial, case-insensitive name" time="0.259">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search searches by venue" name="Events API GET /api/events/search searches by venue" time="0.264">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search searches by category" name="Events API GET /api/events/search searches by category" time="0.254">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search searches by date range" name="Events API GET /api/events/search searches by date range" time="0.251">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search treats date-only bounds as whole days" name="Events API GET /api/events/search treats date-only bounds as whole days" time="0.254">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search searches by price range" name="Events API GET /api/events/search searches by price range" time="0.255">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search combines multiple filters" name="Events API GET /api/events/search combines multiple filters" time="0.249">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search can include past events on request" name="Events API GET /api/events/search can include past events on request" time="0.269">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search treats regex metacharacters literally" name="Events API GET /api/events/search treats regex metacharacters literally" time="0.258">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search rejects invalid search filters 0" name="Events API GET /api/events/search rejects invalid search filters 0" time="0.274">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search rejects invalid search filters 1" name="Events API GET /api/events/search rejects invalid search filters 1" time="0.326">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search rejects invalid search filters 2" name="Events API GET /api/events/search rejects invalid search filters 2" time="0.251">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search rejects invalid search filters 3" name="Events API GET /api/events/search rejects invalid search filters 3" time="0.286">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search rejects invalid search filters 4" name="Events API GET /api/events/search rejects invalid search filters 4" time="0.261">
+    </testcase>
+    <testcase classname="Events API GET /api/events/search rejects invalid search filters 5" name="Events API GET /api/events/search rejects invalid search filters 5" time="0.249">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id lets an admin update event details" name="Events API PUT /api/events/:id lets an admin update event details" time="0.279">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id normalises an updated event code and rejects duplicates" name="Events API PUT /api/events/:id normalises an updated event code and rejects duplicates" time="0.259">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id rejects invalid updates" name="Events API PUT /api/events/:id rejects invalid updates" time="0.25">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id rejects an empty update body" name="Events API PUT /api/events/:id rejects an empty update body" time="0.25">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id forbids non-admin users" name="Events API PUT /api/events/:id forbids non-admin users" time="0.25">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id requires authentication" name="Events API PUT /api/events/:id requires authentication" time="0.25">
+    </testcase>
+    <testcase classname="Events API PUT /api/events/:id returns 404 for an unknown event" name="Events API PUT /api/events/:id returns 404 for an unknown event" time="0.244">
+    </testcase>
+    <testcase classname="Events API DELETE /api/events/:id lets an admin delete an event" name="Events API DELETE /api/events/:id lets an admin delete an event" time="0.26">
+    </testcase>
+    <testcase classname="Events API DELETE /api/events/:id removes bookings that belong to the deleted event" name="Events API DELETE /api/events/:id removes bookings that belong to the deleted event" time="0.254">
+    </testcase>
+    <testcase classname="Events API DELETE /api/events/:id forbids non-admin users" name="Events API DELETE /api/events/:id forbids non-admin users" time="0.242">
+    </testcase>
+    <testcase classname="Events API DELETE /api/events/:id returns 404 for an unknown event" name="Events API DELETE /api/events/:id returns 404 for an unknown event" time="0.264">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats lets an admin add seats" name="Events API POST /api/events/:id/add-seats lets an admin add seats" time="0.259">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats rejects invalid seat counts (0)" name="Events API POST /api/events/:id/add-seats rejects invalid seat counts (0)" time="0.251">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats rejects invalid seat counts (-5)" name="Events API POST /api/events/:id/add-seats rejects invalid seat counts (-5)" time="0.249">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats rejects invalid seat counts (2.5)" name="Events API POST /api/events/:id/add-seats rejects invalid seat counts (2.5)" time="0.257">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats rejects invalid seat counts (&quot;ten&quot;)" name="Events API POST /api/events/:id/add-seats rejects invalid seat counts (&quot;ten&quot;)" time="0.252">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats forbids non-admin users" name="Events API POST /api/events/:id/add-seats forbids non-admin users" time="0.251">
+    </testcase>
+    <testcase classname="Events API POST /api/events/:id/add-seats returns 404 for an unknown event" name="Events API POST /api/events/:id/add-seats returns 404 for an unknown event" time="0.249">
+    </testcase>
+  </testsuite>
+  <testsuite name="Bookings API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T16:40:58" time="11.615" tests="27">
+    <testcase classname="Bookings API POST /api/events/:id/book books tickets, decreases seats and stores the booking record" name="Bookings API POST /api/events/:id/book books tickets, decreases seats and stores the booking record" time="0.535">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book allows booking exactly the remaining seats" name="Bookings API POST /api/events/:id/book allows booking exactly the remaining seats" time="0.465">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rounds monetary totals to two decimal places" name="Bookings API POST /api/events/:id/book rounds monetary totals to two decimal places" time="0.623">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book snapshots the ticket price at booking time" name="Bookings API POST /api/events/:id/book snapshots the ticket price at booking time" time="0.369">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects an invalid ticket count (0) without changing seats" name="Bookings API POST /api/events/:id/book rejects an invalid ticket count (0) without changing seats" time="0.333">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects an invalid ticket count (-1) without changing seats" name="Bookings API POST /api/events/:id/book rejects an invalid ticket count (-1) without changing seats" time="0.33">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects an invalid ticket count (1.5) without changing seats" name="Bookings API POST /api/events/:id/book rejects an invalid ticket count (1.5) without changing seats" time="0.36">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects an invalid ticket count (&quot;two&quot;) without changing seats" name="Bookings API POST /api/events/:id/book rejects an invalid ticket count (&quot;two&quot;) without changing seats" time="0.341">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects an invalid ticket count (&quot;&quot;) without changing seats" name="Bookings API POST /api/events/:id/book rejects an invalid ticket count (&quot;&quot;) without changing seats" time="0.321">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects a booking with no tickets field" name="Bookings API POST /api/events/:id/book rejects a booking with no tickets field" time="0.319">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects booking more tickets than are available" name="Bookings API POST /api/events/:id/book rejects booking more tickets than are available" time="0.32">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects booking a sold-out event" name="Bookings API POST /api/events/:id/book rejects booking a sold-out event" time="0.328">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book rejects booking an event that has already started" name="Bookings API POST /api/events/:id/book rejects booking an event that has already started" time="0.351">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book returns 404 for an unknown event" name="Bookings API POST /api/events/:id/book returns 404 for an unknown event" time="0.321">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book returns 400 for a malformed event id" name="Bookings API POST /api/events/:id/book returns 400 for a malformed event id" time="0.33">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book requires authentication" name="Bookings API POST /api/events/:id/book requires authentication" time="0.315">
+    </testcase>
+    <testcase classname="Bookings API POST /api/events/:id/book is race-safe: two simultaneous bookings cannot oversell" name="Bookings API POST /api/events/:id/book is race-safe: two simultaneous bookings cannot oversell" time="0.343">
+    </testcase>
+    <testcase classname="Bookings API GET /api/bookings/me returns only the current user bookings, newest first, with event details" name="Bookings API GET /api/bookings/me returns only the current user bookings, newest first, with event details" time="0.337">
+    </testcase>
+    <testcase classname="Bookings API GET /api/bookings/me returns an empty array when the user has no bookings" name="Bookings API GET /api/bookings/me returns an empty array when the user has no bookings" time="0.328">
+    </testcase>
+    <testcase classname="Bookings API GET /api/bookings/me requires authentication" name="Bookings API GET /api/bookings/me requires authentication" time="0.319">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel cancels the booking and returns the seats" name="Bookings API POST /api/bookings/:id/cancel cancels the booking and returns the seats" time="0.361">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel cannot cancel the same booking twice" name="Bookings API POST /api/bookings/:id/cancel cannot cancel the same booking twice" time="0.35">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel forbids cancelling another user booking" name="Bookings API POST /api/bookings/:id/cancel forbids cancelling another user booking" time="0.36">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel forbids cancelling once the event has started" name="Bookings API POST /api/bookings/:id/cancel forbids cancelling once the event has started" time="0.355">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel returns 404 for an unknown booking" name="Bookings API POST /api/bookings/:id/cancel returns 404 for an unknown booking" time="0.371">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel returns 400 for a malformed booking id" name="Bookings API POST /api/bookings/:id/cancel returns 400 for a malformed booking id" time="0.37">
+    </testcase>
+    <testcase classname="Bookings API POST /api/bookings/:id/cancel requires authentication" name="Bookings API POST /api/bookings/:id/cancel requires authentication" time="0.389">
+    </testcase>
+  </testsuite>
+  <testsuite name="Auth API" errors="0" failures="0" skipped="0" timestamp="2026-12-12T16:41:10" time="2.3" tests="16">
+    <testcase classname="Auth API POST /api/auth/register registers a new user and returns a JWT without exposing the password" name="Auth API POST /api/auth/register registers a new user and returns a JWT without exposing the password" time="0.128">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register stores the password as a bcrypt hash and lowercases the email" name="Auth API POST /api/auth/register stores the password as a bcrypt hash and lowercases the email" time="0.148">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects duplicate emails (case-insensitive) with 409" name="Auth API POST /api/auth/register rejects duplicate emails (case-insensitive) with 409" time="0.08">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects invalid registration payload 0" name="Auth API POST /api/auth/register rejects invalid registration payload 0" time="0.006">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects invalid registration payload 1" name="Auth API POST /api/auth/register rejects invalid registration payload 1" time="0.004">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects invalid registration payload 2" name="Auth API POST /api/auth/register rejects invalid registration payload 2" time="0.005">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register rejects invalid registration payload 3" name="Auth API POST /api/auth/register rejects invalid registration payload 3" time="0.005">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/register never allows self-registration as an admin" name="Auth API POST /api/auth/register never allows self-registration as an admin" time="0.079">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login returns a token and the user for valid credentials" name="Auth API POST /api/auth/login returns a token and the user for valid credentials" time="0.15">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login rejects a wrong password with 401" name="Auth API POST /api/auth/login rejects a wrong password with 401" time="0.162">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login rejects an unknown email with 401" name="Auth API POST /api/auth/login rejects an unknown email with 401" time="0.006">
+    </testcase>
+    <testcase classname="Auth API POST /api/auth/login rejects a malformed login payload with 400" name="Auth API POST /api/auth/login rejects a malformed login payload with 400" time="0.004">
+    </testcase>
+    <testcase classname="Auth API GET /api/auth/me returns the authenticated user" name="Auth API GET /api/auth/me returns the authenticated user" time="0.078">
+    </testcase>
+    <testcase classname="Auth API GET /api/auth/me rejects requests without a token" name="Auth API GET /api/auth/me rejects requests without a token" time="0.006">
+    </testcase>
+    <testcase classname="Auth API GET /api/auth/me rejects invalid tokens" name="Auth API GET /api/auth/me rejects invalid tokens" time="0.006">
+    </testcase>
+    <testcase classname="Auth API GET /api/auth/me rejects a token whose user no longer exists" name="Auth API GET /api/auth/me rejects a token whose user no longer exists" time="0.099">
+    </testcase>
+  </testsuite>
+</testsuites>
