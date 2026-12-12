@@ -220,6 +220,19 @@ describe('Events API', () => {
       expect(res.body.data[0].name).toBe('Tech Summit');
     });
 
+    it('treats date-only bounds as whole days', async () => {
+      const eventDate = new Date(futureDate(15));
+      const dateOnly = `${eventDate.getFullYear()}-${String(eventDate.getMonth() + 1).padStart(2, '0')}-${String(eventDate.getDate()).padStart(2, '0')}`;
+
+      const res = await request(app)
+        .get('/api/events/search')
+        .query({ dateFrom: dateOnly, dateTo: dateOnly, name: 'Tech Summit' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.data).toHaveLength(1);
+      expect(res.body.data[0].name).toBe('Tech Summit');
+    });
+
     it('searches by price range', async () => {
       const res = await request(app)
         .get('/api/events/search')
